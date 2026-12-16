@@ -1,0 +1,2 @@
+import Link from 'next/link';import {redirect} from 'next/navigation';import {createClient} from '@/lib/supabase/server';import ProductForm from '../ProductForm';
+export default async function NewProduct(){const s=await createClient();const {data:{user}}=await s.auth.getUser();if(!user)redirect('/login');return <main className="wrap section"><Link href="/admin/products">← Products</Link><h2>Add product</h2><ProductForm/></main>}

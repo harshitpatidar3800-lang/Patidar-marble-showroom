@@ -1,0 +1,2 @@
+import Link from 'next/link';import {redirect} from 'next/navigation';import {createClient} from '@/lib/supabase/server';import DisplayForm from '../DisplayForm';
+export default async function NewDisplay(){const s=await createClient();const {data:{user}}=await s.auth.getUser();if(!user)redirect('/login');return <main className="wrap section"><Link href="/admin/displays">← Displays</Link><h2>Add showroom display</h2><DisplayForm/></main>}
